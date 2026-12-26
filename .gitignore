@@ -1,0 +1,93 @@
+# Datasets are downloaded locally, never committed (license terms, size).
+data/*
+!data/README.md
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python (backend)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# Node / Next.js (frontend, and backend in Node projects)
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+.eslintcache
+.turbo/
+.cache/
+
+# Local PostgreSQL data and dumps (never commit data)
+*.dump
+pgdata/
+
+# Build output
+dist/
+build/
+
+# Models and training artifacts: too large for git; record where they are stored
+# and how to reproduce them in eval/results/ instead.
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+*.joblib
+*.pkl
+/models/
+/backend/models/
+runs/
+mlruns/
+wandb/
+lightning_logs/
+
+# Local uploads and generated files
+uploads/
+/storage/
+/backend/storage/
+tmp/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# AI agent personal settings and local state (shared skills and AGENTS.md stay committed)
+.claude/settings.local.json
+.codex/
+.cursor/
+.aider*
+
+# Demo videos: host on YouTube or Loom, link in docs/demo.md
+*.mp4
+*.mov
+*.webm

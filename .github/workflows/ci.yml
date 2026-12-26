@@ -1,0 +1,64 @@
+# Lint, type-check and test on every push and pull request.
+# Each job skips itself until its app exists, so this passes on the empty starter repo.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://app:app@localhost:5432/app_test
+      TEST_DATABASE_URL: postgresql://app:app@localhost:5432/app_test
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      # Skipped until backend/pyproject.toml exists. Put ruff, mypy and pytest in the "dev" extra.
+      - uses: actions/setup-python@v5
+        if: hashFiles('backend/pyproject.toml') != ''
+        with:
+          python-version: "3.12"
+      - if: hashFiles('backend/pyproject.toml') != ''
+        run: pip install -e ".[dev]"
+      - if: hashFiles('backend/pyproject.toml') != ''
+        run: ruff check . && ruff format --check .
+      - if: hashFiles('backend/pyproject.toml') != ''
+        run: mypy .
+      - if: hashFiles('backend/pyproject.toml') != ''
+        run: pytest
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      # Skipped until frontend/package.json exists (create-next-app).
+      - uses: actions/setup-node@v4
+        if: hashFiles('frontend/package.json') != ''
+        with:
+          node-version: lts/*
+      - if: hashFiles('frontend/package.json') != ''
+        run: npm ci
+      - if: hashFiles('frontend/package.json') != ''
+        run: npm run lint
+      - if: hashFiles('frontend/package.json') != ''
+        run: npx tsc --noEmit
+      - if: hashFiles('frontend/package.json') != ''
+        run: npm run build
