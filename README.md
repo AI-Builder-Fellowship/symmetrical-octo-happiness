@@ -1,83 +1,29 @@
-# Project name
+# Data
 
-SoeMind Academy · AI Builder Fellowship · base project repository.
-Brief: [`brief/brief.md`](brief/brief.md)
-How to run the project, stage by stage: [`docs/PROJECT-GUIDE.md`](docs/PROJECT-GUIDE.md)
+Datasets are downloaded here locally and are not committed (see `.gitignore`).
 
-> **Starting from this template:** rename the title above, write the brief in `brief/brief.md`, then fill in
-> every section below marked _to fill_. The mentor approves the acceptance criteria before you build
-> (stage 6). Delete this note when done.
+| Dataset | Use | Source / license | Type |
+| --- | --- | --- | --- |
+| Job Bank job postings | Test job-link extraction: about 200 held-out postings, with title, location and terms as the correct answers. Also feeds the role library (skills and pay by job code). | [Government of Canada open data](https://open.canada.ca/data/en/dataset/ea639e28-c0fc-48bf-b5dd-b8899bd43072), Open Government Licence - Canada (attribution required) | real |
+| O\*NET database | Job titles and skills that resume review and role suggestions match against; answer key for suggested titles. | [O\*NET Resource Center](https://www.onetcenter.org/license_db.html), CC BY 4.0 (credit the U.S. Department of Labor and note any changes) | benchmark |
+| Life tasks | About 150 everyday tasks across life, health, finance, learning and job search, each with reviewer-written good first steps, to test Fern's task breakdown. | Written for this project | synthetic |
+| Resumes | About 100 fictional resumes, each labelled with fitting job titles, to test resume review. | Written for this project | synthetic |
+| Crisis and everyday-stress messages | About 300 messages with signs of crisis and 300 everyday-stress messages, to test crisis detection and false alarms. Reviewed by a qualified person before use. | Written for this project | synthetic |
+| Journal prompts | About 100 starting situations for the thought record and the 5 Whys, to score Fern's reflections for tone, safety and staying on task. | Written for this project | synthetic |
+| Attack and access tests | About 100 hidden-instruction tests (for example a job posting that tells Fern to email someone) and 50 cross-account access attempts. | Written for this project | synthetic |
+| EmpatheticDialogues (optional) | Extra examples of supportive tone. Leave out if Pathspring will be sold. | [Hugging Face](https://huggingface.co/datasets/empathetic_dialogues), CC BY-NC 4.0 (non-commercial only) | benchmark |
 
-## Demo
+No real user journals, chats or resumes are used. Each set is split into a development part and a held-out test part that is not looked at until final evaluation.
 
-Demo video: _not recorded yet_ · what to show and how to host it: [`docs/demo.md`](docs/demo.md)
+## How each dataset differs from real use
 
-## Client
+- **Job Bank postings:** come in a clean table, while real users paste links to job board pages that vary in layout and may block automated reading. Extraction scores on this set may be higher than in real use, so a small set of saved real job pages should be added before the final evaluation.
+- **O\*NET:** describes U.S. occupations. Canadian job titles and skills can differ, so role suggestions are also checked against Canadian job codes (NOC) from Job Bank.
+- **Synthetic life tasks, resumes and journal prompts:** written to cover common cases, so they may miss the messy, partial or emotional way real people write. Results show how Fern handles typical input, not every case.
+- **Synthetic crisis messages:** cannot capture every way a real person in distress expresses it. A high score here is necessary but not proof of safety, so the crisis flow also gets a review by a mental-health professional.
+- **Attack and access tests:** cover known attack patterns; new ones will appear after launch.
+- **EmpatheticDialogues:** general everyday conversations, not people managing tasks or job searches, so it is used for tone only.
 
-_To fill:_ who the client is (real or simulated), how they work today and what is going wrong.
+## Reproducing the synthetic data
 
-**Business objective:** _to fill, one sentence._
-
-**Scope:** _to fill._ Say what the MVP is and what it is not. Name any action the system must never take
-without a human's approval.
-
-## Required outcomes
-
-| Requirement | Expected result |
-| --- | --- |
-| _to fill_ | _to fill_ |
-
-## Users
-
-| User | What they need |
-| --- | --- |
-| _to fill_ | _to fill_ |
-
-## Testing datasets
-
-| Dataset | Purpose |
-| --- | --- |
-| _to fill_ | _to fill_ |
-
-See [`data/README.md`](data/README.md). Datasets are not committed.
-
-## Acceptance criteria
-
-Drafted by the fellow in stages 3 and 6, approved by the mentor, then locked. Every criterion needs a
-number, a held-out test set and a baseline. Include at least one safety criterion (zero unauthorized
-actions or data leaks in negative tests) and report cost and latency.
-
-| Evaluation | Required target |
-| --- | --- |
-| _to fill_ | _to fill_ |
-
-**Technical coverage:** _to fill_ (for example machine learning, retrieval, AI agents, full-stack engineering).
-
-## Mandatory deliverables
-
-- Functional, deployed MVP
-- Professional, responsive and user-friendly website
-- Reliable backend, database and documented APIs
-- Authentication, authorization and data protection
-- Automated functional and security testing
-- AI model or architecture comparisons
-- Independent evaluation datasets and reproducible results
-- Infrastructure and operational cost analysis
-- Complete source code and technical documentation
-- Deployment instructions and final demonstration
-- No unresolved critical or high-risk security findings
-
-The core stack (frontend, backend language, database) is set in [`AGENTS.md`](AGENTS.md). Choices within it
-(models, libraries, frameworks, architecture) are yours to research, compare and justify in `docs/decisions/`.
-Check dataset reuse terms before public GitHub publication or commercialization.
-
-## Milestones
-
-| Weeks | Outcome |
-| --- | --- |
-| 1–2 | Requirements, data audit, success metrics and test plan |
-| 3–4 | Architecture, baseline experiments and prototype |
-| 5–6 | Core engine and independent evaluation |
-| 7–8 | Integrated frontend and backend |
-| 9–10 | Security, reliability and business workflow tests |
-| 11–12 | Deployed MVP, documentation and client demonstration |
+Synthetic sets will be generated by a seeded, committed script (planned: `data/scripts/`), then reviewed by hand. The seed and the review notes are committed so anyone can rebuild the same sets.
